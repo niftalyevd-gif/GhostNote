@@ -30,7 +30,7 @@ jobs:
       - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '8.0.404'
 
       - name: Publish Desktop (${{ matrix.rid }})
         run: >
@@ -55,10 +55,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET 9
+      - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '8.0.404'
 
       - name: Setup Java JDK 17
         uses: actions/setup-java@v4
@@ -66,14 +66,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install .NET Android Workload
-        run: dotnet workload install android
+      - name: Install .NET 8 Android Workload
+        run: dotnet workload install android --skip-manifest-update
 
       - name: Build Android APK
         run: >
           dotnet publish GhostNote.Android/GhostNote.Android.csproj
           -c Release
-          -f net9.0-android
+          -f net8.0-android34.0
           -p:AndroidPackageFormat=apk
           -o ./publish/android
 
