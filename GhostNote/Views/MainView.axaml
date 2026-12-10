@@ -159,10 +159,11 @@
                 <TextBlock Text="Внимание: после расшифровки счётчик открытий уменьшится или файл будет немедленно уничтожен."
                            FontSize="12" Foreground="#8B949E" TextWrapping="Wrap"/>
 
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                  <TextBox x:Name="SelectedFileBox" IsReadOnly="True" Watermark="Файл не выбран..."/>
-                  <Button x:Name="BrowseFileBtn" Grid.Column="1" Classes="Ghost" Content="📂 Выбрать"/>
+                <Grid ColumnDefinitions="*,Auto">
+                 <TextBox x:Name="SelectedFileBox" IsReadOnly="True" Watermark="Файл не выбран..."/>
+                 <Button x:Name="BrowseFileBtn" Grid.Column="1" Margin="8,0,0,0" Classes="Ghost" Content="📂 Выбрать"/>
                 </Grid>
+
 
                 <TextBox x:Name="OpenPasswordBox" PasswordChar="•" Watermark="Пароль (если файл защищён паролем)"/>
 
