@@ -1,0 +1,10 @@
+<Window xmlns="https://github.com"
+        xmlns:x="http://microsoft.com"
+        xmlns:views="using:GhostNote.Views"
+        x:Class="GhostNote.Views.MainWindow"
+        Title="GhostNote — Self-Destructing Notes"
+        Width="560" Height="740"
+        MinWidth="420" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+  <views:MainView />
+</Window>
