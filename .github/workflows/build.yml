@@ -55,10 +55,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET 8
+      - name: Setup .NET 9
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.404'
+          dotnet-version: '9.0.x'
 
       - name: Setup Java JDK 17
         uses: actions/setup-java@v4
@@ -73,8 +73,8 @@ jobs:
         run: >
           dotnet publish GhostNote.Android/GhostNote.Android.csproj
           -c Release
+          -f net9.0-android
           -p:AndroidPackageFormat=apk
-          -p:CheckEolWorkloads=false
           -o ./publish/android
 
       - name: Upload Android APK
