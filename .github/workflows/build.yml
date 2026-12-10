@@ -1,0 +1,52 @@
+name: Build GhostNote Cross-Platform
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rid: linux-x64
+            artifact: GhostNote-Linux-x64
+          - os: windows-latest
+            rid: win-x64
+            artifact: GhostNote-Windows-x64
+          - os: macos-latest
+            rid: osx-arm64
+            artifact: GhostNote-macOS-AppleSilicon
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore GhostNote/GhostNote.csproj
+
+      - name: Publish self-contained binary (${{ matrix.rid }})
+        run: >
+          dotnet publish GhostNote/GhostNote.csproj
+          -c Release
+          -r ${{ matrix.rid }}
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o ./publish/${{ matrix.rid }}
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ./publish/${{ matrix.rid }}
