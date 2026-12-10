@@ -180,10 +180,11 @@
 
                 <TextBox x:Name="DecryptedOutputBox" Height="140" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"/>
 
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
-                  <Button x:Name="CopySafeBtn" Classes="Ghost" HorizontalAlignment="Stretch" Content="📋 Копировать безопасно"/>
-                  <Button x:Name="HideOutputBtn" Grid.Column="1" Classes="Danger" HorizontalAlignment="Stretch" Content="🧹 Скрыть и затереть"/>
-                </Grid>
+                <Grid ColumnDefinitions="*,*">
+  <Button x:Name="CopySafeBtn" Classes="Ghost" HorizontalAlignment="Stretch" Margin="0,0,4,0" Content="📋 Копировать безопасно"/>
+  <Button x:Name="HideOutputBtn" Grid.Column="1" Classes="Danger" HorizontalAlignment="Stretch" Margin="4,0,0,0" Content="🧹 Скрыть и затереть"/>
+</Grid>
+
               </StackPanel>
             </Border>
 
