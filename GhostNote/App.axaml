@@ -1,0 +1,8 @@
+<Application xmlns="https://github.com"
+             xmlns:x="http://microsoft.com"
+             x:Class="GhostNote.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>
