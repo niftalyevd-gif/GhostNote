@@ -48,7 +48,6 @@
       <Setter Property="Foreground" Value="#E6EDF3"/>
     </Style>
   </UserControl.Styles>
-
   <Grid RowDefinitions="Auto,*,Auto" Margin="16">
     
     <!-- ШАПКА ПРИЛОЖЕНИЯ -->
@@ -77,7 +76,6 @@
         <ScrollViewer Margin="0,10,0,0">
           <StackPanel Spacing="12">
             
-            <!-- Поле ввода текста -->
             <Border Classes="Card">
               <StackPanel Spacing="8">
                 <Grid ColumnDefinitions="*,Auto">
@@ -85,19 +83,16 @@
                   <TextBlock x:Name="CharCountText" Grid.Column="1" Text="0 симв." FontSize="12" Foreground="#8B949E"/>
                 </Grid>
                 <TextBox x:Name="SecretInputBox"
-                         Height="130"
+                         Height="120"
                          AcceptsReturn="True"
                          TextWrapping="Wrap"
                          Watermark="Введите текст, пароль, seed-фразу или конфиг..."/>
               </StackPanel>
             </Border>
-
-            <!-- Настройки самоуничтожения -->
             <Border Classes="Card">
               <StackPanel Spacing="14">
                 <TextBlock Text="Правила самоуничтожения" FontWeight="SemiBold" FontSize="14"/>
 
-                <!-- Ползунок: Срок жизни -->
                 <StackPanel Spacing="4">
                   <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Text="Таймер жизни файла" Foreground="#C9D1D9" FontSize="13"/>
@@ -106,7 +101,6 @@
                   <Slider x:Name="ExpireSlider" Minimum="0" Maximum="1440" Value="0" TickFrequency="15" IsSnapToTickEnabled="True"/>
                 </StackPanel>
 
-                <!-- Ползунок: Лимит открытий -->
                 <StackPanel Spacing="4">
                   <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Text="Максимум открытий до уничтожения" Foreground="#C9D1D9" FontSize="13"/>
@@ -115,7 +109,6 @@
                   <Slider x:Name="ReadsSlider" Minimum="1" Maximum="10" Value="1" TickFrequency="1" IsSnapToTickEnabled="True"/>
                 </StackPanel>
 
-                <!-- Ползунок: Автоочистка буфера обмена -->
                 <StackPanel Spacing="4">
                   <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Text="Очистка буфера обмена после копирования" Foreground="#C9D1D9" FontSize="13"/>
@@ -124,7 +117,6 @@
                   <Slider x:Name="ClipboardSlider" Minimum="0" Maximum="60" Value="15" TickFrequency="5" IsSnapToTickEnabled="True"/>
                 </StackPanel>
 
-                <!-- Переключатели -->
                 <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
                   <StackPanel>
                     <TextBlock Text="Мгновенный шредер после первого чтения" FontSize="13" FontWeight="Medium"/>
@@ -135,7 +127,6 @@
               </StackPanel>
             </Border>
 
-            <!-- Пароль и генератор -->
             <Border Classes="Card">
               <StackPanel Spacing="10">
                 <Grid ColumnDefinitions="*,Auto">
@@ -145,7 +136,7 @@
                 
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                   <TextBox x:Name="CreatePasswordBox" PasswordChar="•" Watermark="Оставьте пустым или сгенерируйте ключ..."/>
-                  <Button x:Name="GenPasswordBtn" Grid.Column="1" Classes="Ghost" Content="🎲 Ключ" ToolTip.Tip="Сгенерировать надёжный пароль"/>
+                  <Button x:Name="GenPasswordBtn" Grid.Column="1" Classes="Ghost" Content="🎲 Ключ"/>
                 </Grid>
 
                 <ProgressBar x:Name="PasswordStrengthBar" Minimum="0" Maximum="100" Value="0" Height="4" CornerRadius="2"/>
@@ -156,7 +147,6 @@
           </StackPanel>
         </ScrollViewer>
       </TabItem>
-
       <!-- ВКЛАДКА 2: ПРОЧИТАТЬ ФАЙЛ -->
       <TabItem Header="🔓 Открыть">
         <ScrollViewer Margin="0,10,0,0">
@@ -179,7 +169,6 @@
               </StackPanel>
             </Border>
 
-            <!-- Блок расшифрованного содержимого -->
             <Border x:Name="DecryptedCard" Classes="Card" IsVisible="False">
               <StackPanel Spacing="10">
                 <Grid ColumnDefinitions="*,Auto">
@@ -187,352 +176,42 @@
                   <TextBlock x:Name="ClipboardCountdownText" Grid.Column="1" Text="" FontSize="12" Foreground="#F85149" FontWeight="Bold"/>
                 </Grid>
 
-                <TextBox x:Name="DecryptedOutputBox" Height="150" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"/>
+                <TextBox x:Name="DecryptedOutputBox" Height="140" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"/>
 
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                   <Button x:Name="CopySafeBtn" Classes="Ghost" HorizontalAlignment="Stretch" Content="📋 Копировать безопасно"/>
----
+                  <Button x:Name="HideOutputBtn" Grid.Column="1" Classes="Danger" HorizontalAlignment="Stretch" Content="🧹 Скрыть и затереть"/>
+                </Grid>
+              </StackPanel>
+            </Border>
 
-### 3. Логика интерфейса: `GhostNote/Views/MainView.axaml.cs`
-Использует современный кроссплатформенный `StorageProvider` (работает и на ПК, и на смартфонах), живые таймеры, оценку энтропии пароля и безопасную работу с буфером обмена.
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <!-- ВКЛАДКА 3: ФАЙЛОВЫЙ ШРЕДЕР -->
+      <TabItem Header="🔥 Шредер">
+        <ScrollViewer Margin="0,10,0,0">
+          <StackPanel Spacing="12">
+            <Border Classes="Card">
+              <StackPanel Spacing="12">
+                <TextBlock Text="Криптографический шредер файлов" FontWeight="SemiBold" FontSize="15"/>
+                <TextBlock Text="Обычное удаление оставляет данные на диске. Шредер 3 раза перезаписывает выбранный файл случайными криптографическими байтами и только потом удаляет его."
+                           FontSize="13" Foreground="#8B949E" TextWrapping="Wrap"/>
+                <Button x:Name="ShredAnyFileBtn" Classes="Danger" HorizontalAlignment="Stretch" Content="🗑️ Выбрать и навсегда уничтожить файл"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
 
-```csharp
-using System;
-using System.IO;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Threading.Tasks;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Platform.Storage;
-using Avalonia.Threading;
-using GhostNote.Services;
+    </TabControl>
 
-namespace GhostNote.Views;
+    <!-- СТРОКА СТАТУСА ВНИЗУ -->
+    <Border Grid.Row="2" Background="#161B22" BorderBrush="#30363D" BorderThickness="1"
+            CornerRadius="10" Padding="12,8" Margin="0,12,0,0">
+      <TextBlock x:Name="StatusText" Text="Готов к работе. Все операции выполняются локально."
+                 FontSize="12" Foreground="#8B949E" TextWrapping="Wrap"/>
+    </Border>
 
-public partial class MainView : UserControl
-{
-    private readonly DispatcherTimer _clipboardTimer;
-    private int _clipboardSecondsLeft;
-    private IStorageFile? _selectedGhostFile;
-
-    public MainView()
-    {
-        InitializeComponent();
-
-        _clipboardTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        _clipboardTimer.Tick += ClipboardTimer_Tick;
-
-        WireEvents();
-    }
-
-    private void WireEvents()
-    {
-        SecretInputBox.TextChanged += (_, _) =>
-        {
-            int len = SecretInputBox.Text?.Length ?? 0;
-            CharCountText.Text = $"{len} симв.";
-        };
-
-        ExpireSlider.PropertyChanged += (_, e) =>
-        {
-            if (e.Property.Name != nameof(Slider.Value)) return;
-            int mins = (int)ExpireSlider.Value;
-            if (mins == 0) ExpireLabel.Text = "Без таймера";
-            else if (mins < 60) ExpireLabel.Text = $"{mins} мин.";
-            else ExpireLabel.Text = $"{mins / 60} ч. {mins % 60} мин.";
-        };
-
-        ReadsSlider.PropertyChanged += (_, e) =>
-        {
-            if (e.Property.Name != nameof(Slider.Value)) return;
-            int count = (int)ReadsSlider.Value;
-            ReadsLabel.Text = count == 1 ? "1 раз" : $"{count} раз(а)";
-        };
-
-        ClipboardSlider.PropertyChanged += (_, e) =>
-        {
-            if (e.Property.Name != nameof(Slider.Value)) return;
-            int sec = (int)ClipboardSlider.Value;
-            ClipboardLabel.Text = sec == 0 ? "Не очищать" : $"{sec} сек.";
-        };
-
-        CreatePasswordBox.TextChanged += (_, _) => UpdatePasswordStrength(CreatePasswordBox.Text ?? string.Empty);
-
-        GenPasswordBtn.Click += (_, _) =>
-        {
-            CreatePasswordBox.Text = GenerateStrongPassword(18);
-            SetStatus("Сгенерирован криптостойкий 18-символьный ключ.", "#58A6FF");
-        };
-
-        SaveGhostBtn.Click += SaveGhostBtn_Click;
-        BrowseFileBtn.Click += BrowseFileBtn_Click;
-        DecryptBtn.Click += DecryptBtn_Click;
-        CopySafeBtn.Click += CopySafeBtn_Click;
-        HideOutputBtn.Click += HideOutputBtn_Click;
-        ShredAnyFileBtn.Click += ShredAnyFileBtn_Click;
-    }
-
-    private async void SaveGhostBtn_Click(object? sender, RoutedEventArgs e)
-    {
-        string text = SecretInputBox.Text ?? string.Empty;
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            SetStatus("Введите текст заметки перед сохранением.", "#F85149");
-            return;
-        }
-
-        var topLevel = TopLevel.GetTopLevel(this);
-        if (topLevel == null) return;
-
-        var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
-        {
-            Title = "Сохранить самоуничтожающийся файл",
-            SuggestedFileName = $"secret_{DateTime.Now:yyyyMMdd_HHmm}.ghost",
-            DefaultExtension = "ghost",
-            FileTypeChoices = new[]
-            {
-                new FilePickerFileType("GhostNote Container") { Patterns = new[] { "*.ghost" } }
-            }
-        });
-
-        if (file == null) return;
-
-        try
-        {
-            string? localPath = file.TryGetLocalPath();
-            if (string.IsNullOrEmpty(localPath))
-            {
-                SetStatus("Не удалось получить локальный путь для записи.", "#F85149");
-                return;
-            }
-
-            CryptoEngine.CreateGhostFile(
-                localPath,
-                text,
-                CreatePasswordBox.Text,
-                (int)ExpireSlider.Value,
-                (int)ReadsSlider.Value,
-                BurnToggle.IsChecked ?? true,
-                (int)ClipboardSlider.Value);
-
-            SecretInputBox.Text = string.Empty;
-            CreatePasswordBox.Text = string.Empty;
-            SetStatus($"Контейнер создан и зашифрован: {Path.GetFileName(localPath)}", "#3FB950");
-        }
-        catch (Exception ex)
-        {
-            SetStatus($"Ошибка шифрования: {ex.Message}", "#F85149");
-        }
-    }
-
-    private async void BrowseFileBtn_Click(object? sender, RoutedEventArgs e)
-    {
-        var topLevel = TopLevel.GetTopLevel(this);
-        if (topLevel == null) return;
-
-        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-        {
-            Title = "Выберите .ghost файл",
-            AllowMultiple = false,
-            FileTypeFilter = new[]
-            {
-                new FilePickerFileType("GhostNote Container") { Patterns = new[] { "*.ghost" } },
-                FilePickerFileTypes.All
-            }
-        });
-
-        if (files.Count > 0)
-        {
-            _selectedGhostFile = files[0];
-            SelectedFileBox.Text = _selectedGhostFile.Name;
-            DecryptedCard.IsVisible = false;
-            DecryptedOutputBox.Text = string.Empty;
-            SetStatus($"Выбран файл: {_selectedGhostFile.Name}", "#8B949E");
-        }
-    }
-
-    private void DecryptBtn_Click(object? sender, RoutedEventArgs e)
-    {
-        if (_selectedGhostFile == null)
-        {
-            SetStatus("Сначала выберите файл .ghost.", "#F85149");
-            return;
-        }
-
-        string? localPath = _selectedGhostFile.TryGetLocalPath();
-        if (string.IsNullOrEmpty(localPath))
-        {
-            SetStatus("Файл недоступен по локальному пути.", "#F85149");
-            return;
-        }
-
-        var result = CryptoEngine.ReadGhostFile(localPath, OpenPasswordBox.Text);
-
-        if (!result.Success)
-        {
-            if (result.Message == "NEED_PASSWORD")
-                SetStatus("Этот контейнер защищён паролем. Введите пароль выше.", "#D29922");
-            else
-                SetStatus(result.Message, "#F85149");
-
-            if (result.Destroyed)
-            {
-                SelectedFileBox.Text = string.Empty;
-                _selectedGhostFile = null;
-            }
-            return;
-        }
-
-        DecryptedOutputBox.Text = result.Content;
-        DecryptedCard.IsVisible = true;
-        OpenPasswordBox.Text = string.Empty;
-
-        if (result.Destroyed)
-        {
-            SelectedFileBox.Text = string.Empty;
-            _selectedGhostFile = null;
-        }
-
-        SetStatus(result.Message, result.Destroyed ? "#D29922" : "#3FB950");
-
-        if (result.WipeSeconds > 0)
-        {
-            _clipboardSecondsLeft = result.WipeSeconds;
-            ClipboardCountdownText.Text = $"Авто-скрытие через {_clipboardSecondsLeft}с";
-            _clipboardTimer.Start();
-        }
-    }
-
-    private async void CopySafeBtn_Click(object? sender, RoutedEventArgs e)
-    {
-        var topLevel = TopLevel.GetTopLevel(this);
-        if (topLevel?.Clipboard == null || string.IsNullOrEmpty(DecryptedOutputBox.Text)) return;
-
-        await topLevel.Clipboard.SetTextAsync(DecryptedOutputBox.Text);
-        int wipeSec = (int)ClipboardSlider.Value > 0 ? (int)ClipboardSlider.Value : 15;
-        _clipboardSecondsLeft = wipeSec;
-        ClipboardCountdownText.Text = $"Очистка буфера через {_clipboardSecondsLeft}с";
-        _clipboardTimer.Start();
-        SetStatus($"Скопировано. Буфер обмена будет очищен через {wipeSec} сек.", "#58A6FF");
-    }
-
-    private async void HideOutputBtn_Click(object? sender, RoutedEventArgs e)
-    {
-        _clipboardTimer.Stop();
-        DecryptedOutputBox.Text = string.Empty;
-        DecryptedCard.IsVisible = false;
-        ClipboardCountdownText.Text = string.Empty;
-
-        var topLevel = TopLevel.GetTopLevel(this);
-        if (topLevel?.Clipboard != null)
-            await topLevel.Clipboard.SetTextAsync(string.Empty);
-
-        SetStatus("Экран и буфер обмена принудительно очищены.", "#8B949E");
-    }
-
-    private async void ClipboardTimer_Tick(object? sender, EventArgs e)
-    {
-        _clipboardSecondsLeft--;
-        if (_clipboardSecondsLeft > 0)
-        {
-            ClipboardCountdownText.Text = $"Очистка через {_clipboardSecondsLeft}с";
-            return;
-        }
-
-        _clipboardTimer.Stop();
-        DecryptedOutputBox.Text = string.Empty;
-        DecryptedCard.IsVisible = false;
-        ClipboardCountdownText.Text = string.Empty;
-
-        var topLevel = TopLevel.GetTopLevel(this);
-        if (topLevel?.Clipboard != null)
-            await topLevel.Clipboard.SetTextAsync(string.Empty);
-
-        SetStatus("Время истекло: текст и буфер обмена автоматически затёрты.", "#D29922");
-    }
-
-    private async void ShredAnyFileBtn_Click(object? sender, RoutedEventArgs e)
-    {
-        var topLevel = TopLevel.GetTopLevel(this);
-        if (topLevel == null) return;
-
-        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-        {
-            Title = "Выберите файл для безвозвратного уничтожения",
-            AllowMultiple = false
-        });
-
-        if (files.Count == 0) return;
-
-        string? localPath = files[0].TryGetLocalPath();
-        if (!string.IsNullOrEmpty(localPath))
-        {
-            CryptoEngine.ShredFile(localPath);
-            SetStatus($"Файл {files[0].Name} перезаписан случайными байтами и уничтожен.", "#3FB950");
-        }
-    }
-
-    private void UpdatePasswordStrength(string password)
-    {
-        if (string.IsNullOrEmpty(password))
-        {
-            PasswordStrengthBar.Value = 0;
-            PasswordStrengthText.Text = "Без пароля (базовое шифрование)";
-            PasswordStrengthText.Foreground = Brush.Parse("#8B949E");
-            return;
-        }
-
-        int score = Math.Min(100, password.Length * 6);
-if (password.Any(char.IsUpper)) score += 10;
-if (password.Any(char.IsDigit)) score += 10;
-if (password.Any(ch => !char.IsLetterOrDigit(ch))) score += 15;
-score = Math.Min(100, score);
-PasswordStrengthBar.Value = score;
-if (score < 40)
-{
-PasswordStrengthText.Text = "Слабый пароль";
-PasswordStrengthText.Foreground = Brush.Parse("#F85149");
-}
-else if (score < 75)
-{
-PasswordStrengthText.Text = "Средний пароль";
-PasswordStrengthText.Foreground = Brush.Parse("#D29922");
-}
-else
-{
-PasswordStrengthText.Text = "Надёжный пароль";
-PasswordStrengthText.Foreground = Brush.Parse("#3FB950");
-}
-}
-private static string GenerateStrongPassword(int length)
-{
-const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-+=";
-return new string(Enumerable.Range(0, length)
-.Select( => chars[RandomNumberGenerator.GetInt32(chars.Length)])
-.ToArray());
-}
-private void SetStatus(string text, string hexColor)
-{
-StatusText.Text = text;
-StatusText.Foreground = Brush.Parse(hexColor);
-}
-}
-
----
-
-### 4. Обёртка окна и универсальный запуск: `MainWindow` и `App.axaml.cs`
-**`GhostNote/Views/MainWindow.axaml`:**
-
-```xml
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:views="using:GhostNote.Views"
-        x:Class="GhostNote.Views.MainWindow"
-        Title="GhostNote — Self-Destructing Notes"
-        Width="560" Height="740"
-        MinWidth="420" MinHeight="600"
-        WindowStartupLocation="CenterScreen">
-  <views:MainView />
-</Window>
+  </Grid>
+</UserControl>
