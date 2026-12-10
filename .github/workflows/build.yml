@@ -69,15 +69,10 @@ jobs:
       - name: Install .NET Android Workload
         run: dotnet workload install android
 
-      - name: Restore Android Project
-        run: dotnet restore GhostNote.Android/GhostNote.Android.csproj -p:TargetFramework=net8.0-android34.0 -p:CheckEolWorkloads=false
-
       - name: Build Android APK
         run: >
           dotnet publish GhostNote.Android/GhostNote.Android.csproj
           -c Release
-          -f net8.0-android34.0
-          --no-restore
           -p:AndroidPackageFormat=apk
           -p:CheckEolWorkloads=false
           -o ./publish/android
